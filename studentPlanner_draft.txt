@@ -1,0 +1,75 @@
+% -------------------- FACTS --------------------
+
+task(task1, 'Programming Assignment',
+     programming, 1, difficult, pending, 3).
+
+task(task2, 'Research Paper',
+     research, 5, moderate, pending, 2).
+
+task(task3, 'Reading Activity',
+     english, 7, easy, pending, 1).
+
+task(task4, 'Database Quiz',
+     database, 2, difficult, pending, 2).
+
+task(task5, 'Math Exercises',
+     mathematics, 3, moderate, completed, 1).
+
+task(task6, 'Operating Systems Activity',
+     operating_systems, 4, moderate, pending, 2).
+
+task(task7, 'Database Systems',
+     database, 5, difficult, pending, 4).
+
+task(task8, 'aa',
+     aa, 5, difficult, pending, 3).
+
+task(task9, 'bb',
+     bb, 2, easy, pending, 4).
+
+task(task10, 'cc',
+     cc, 3, difficult, pending, 3).
+
+next_task_number(11).
+
+% -------------------- RULES --------------------
+
+priority(ID, high) :-
+    task(ID, _, _, Days, Difficulty, pending, _),
+    ( Days =< 1
+    ; Days =< 3, Difficulty == difficult
+    ),
+    !.
+
+priority(ID, medium) :-
+    task(ID, _, _, Days, Difficulty, pending, _),
+    ( Days =< 5
+    ; Difficulty == difficult
+    ),
+    !.
+
+priority(ID, low) :-
+    task(ID, _, _, _, _, pending, _).
+
+
+priority_reason(ID, 'Deadline is today or tomorrow.') :-
+    task(ID, _, _, Days, _, pending, _),
+    Days =< 1,
+    !.
+
+priority_reason(ID, 'Difficult task with a close deadline.') :-
+    task(ID, _, _, Days, difficult, pending, _),
+    Days =< 3,
+    !.
+
+priority_reason(ID, 'Deadline is within five days.') :-
+    task(ID, _, _, Days, _, pending, _),
+    Days =< 5,
+    !.
+
+priority_reason(ID, 'Task is difficult and needs more attention.') :-
+    task(ID, _, _, _, difficult, pending, _),
+    !.
+
+priority_reason(ID, 'Deadline is not urgent and difficulty is manageable.') :-
+    task(ID, _, _, _, _, pending, _).

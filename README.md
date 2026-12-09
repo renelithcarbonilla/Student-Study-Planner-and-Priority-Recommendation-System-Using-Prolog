@@ -85,8 +85,3 @@ Student-Study-Planner/
 
 Tasks added or edited during program execution are stored in the running Prolog knowledge base. The current implementation does not permanently save these changes after the program is closed.
 
-## Sources and Acknowledgment
-
-This project was developed using SWI-Prolog. AI assistance from OpenAI ChatGPT was used for programming guidance, code review support, and documentation preparation. The project team is responsible for reviewing and verifying the final implementation.
-
-**SWI-Prolog Documentation:** https://www.swi-prolog.org/pldoc/
